@@ -14,7 +14,7 @@ pipelines CI/CD, supply chain et Infrastructure as Code.
 | 3 | Ansible | [ansible-devsecops](https://github.com/Narjess805/ansible-devsecops) | dépôt dédié |
 | 4 | Vagrant, Ansible, API sécurisée, PostgreSQL, Jenkins | [docs/activite-04.md](docs/activite-04.md) | tag `activite-04` |
 | 5 | GitHub Actions, Git workflow, Harbor, supply chain | [docs/activite-05.md](docs/activite-05.md) | tag `activite-05` |
-| 6 | Floci, Terraform, Terraform + Ansible | à venir | |
+| 6 | Floci, Terraform, Terraform + Ansible | [docs/activite-06.md](docs/activite-06.md) | tag `activite-06` |
 | 7 | à définir | à venir | |
 | 8 | à définir | à venir | |
 | 9 | à définir | à venir | |
