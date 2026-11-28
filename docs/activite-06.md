@@ -33,10 +33,14 @@ aws --profile floci --endpoint-url http://localhost:4566 sts get-caller-identity
 ![DynamoDB](../captures/activite06/capture-floci-dynamodb.png)
 
 ### Q112 – Lambda Node.js
-À COMPLÉTER
+
+La fonction (`index.js`) est zippée, créée avec `aws lambda create-function`, puis invoquée avec `aws lambda invoke`.
+
+![Lambda](../captures/activite06/capture-floci-lambda.png)
 
 ### Q113 – Secrets Manager
-À COMPLÉTER
+
+![Secrets Manager](../captures/activite06/capture-floci-secrets.png)
 
 ### Q114 – API Express → Floci (SQS / S3)
 À COMPLÉTER (schéma + capture)
@@ -48,7 +52,14 @@ aws --profile floci --endpoint-url http://localhost:4566 sts get-caller-identity
 À COMPLÉTER
 
 ### Q117 – Floci, LocalStack et AWS réel
-À COMPLÉTER (licence, services, fidélité, coût, usage en CI)
+
+| Critère | Floci | LocalStack | AWS réel |
+|---|---|---|---|
+| Licence | Open source | Édition communautaire limitée, services avancés payants | Service commercial |
+| Services | Principaux services (S3, SQS, DynamoDB, Lambda, Secrets Manager) | Très large, surtout en version payante | Tous |
+| Fidélité | Bonne pour les cas courants | Bonne à très bonne | Référence |
+| Coût | Gratuit | Gratuit (communautaire) ou payant | À l'usage |
+| Usage en CI | Simple : un conteneur, sans compte | Possible, compte ou licence parfois requis | Compte, secrets et coût |
 
 ## 23. Introduction à Terraform
 
@@ -101,7 +112,8 @@ terraform destroy
 À COMPLÉTER
 
 ### Q126 – Rôle du fichier State
-À COMPLÉTER
+
+Le fichier state (`terraform.tfstate`) est la mémoire de Terraform : il enregistre les ressources créées et leurs identifiants réels. Terraform le compare au code (`plan`) pour savoir quoi créer, modifier ou détruire. Il peut contenir des données sensibles : il n'est jamais versionné dans Git et se stocke dans un backend distant (S3) avec verrouillage pour empêcher deux exécutions simultanées.
 
 ### Q127-128 – Backend S3 dans Floci et verrouillage
 
