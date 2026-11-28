@@ -46,7 +46,10 @@ La fonction (`index.js`) est zippée, créée avec `aws lambda create-function`,
 À COMPLÉTER (schéma + capture)
 
 ### Q115 – Floci dans Docker Compose
-À COMPLÉTER
+
+Le service `floci` est ajouté à `portfolio/docker-compose.yml`. Le socket Docker est monté pour permettre l'exécution des fonctions Lambda. L'API joint Floci via `http://floci:4566`.
+
+![docker compose ps](../captures/activite06/capture-compose-floci.png)
 
 ### Q116 – Floci en service container dans GitHub Actions
 À COMPLÉTER
