@@ -42,8 +42,18 @@ La fonction (`index.js`) est zippée, créée avec `aws lambda create-function`,
 
 ![Secrets Manager](../captures/activite06/capture-floci-secrets.png)
 
-### Q114 – API Express → Floci (SQS / S3)
-À COMPLÉTER (schéma + capture)
+### Q114 – API Express → Floci (SQS)
+
+À chaque `POST /api/contact`, l'API valide les données (Zod), les enregistre dans PostgreSQL, puis envoie une notification dans une file SQS hébergée par Floci. L'envoi est optionnel : si `SQS_QUEUE_NAME` est absent ou si SQS est indisponible, la requête réussit quand même (un avertissement est journalisé).
+
+```mermaid
+flowchart LR
+    C[Client / Formulaire Next.js] -->|POST /api/contact| A[API Express]
+    A -->|INSERT| P[(PostgreSQL)]
+    A -->|SendMessage| Q[[SQS contact-notifications<br/>Floci :4566]]
+```
+
+![API vers SQS](../captures/activite06/capture-api-sqs.png)
 
 ### Q115 – Floci dans Docker Compose
 
