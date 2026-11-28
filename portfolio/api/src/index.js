@@ -4,6 +4,7 @@ const helmet = require('helmet');
 const { z } = require('zod');
 const rateLimit = require('express-rate-limit');
 const { Pool } = require('pg');
+const { SQSClient, GetQueueUrlCommand, SendMessageCommand } = require('@aws-sdk/client-sqs');
 const app = express();
 
 app.set('trust proxy', 1);
@@ -12,6 +13,28 @@ app.use(cors());
 app.use(express.json());
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+
+// Notification SQS (Floci en local). Optionnelle : désactivée si SQS_QUEUE_NAME est absent.
+const sqs = process.env.SQS_QUEUE_NAME
+  ? new SQSClient({ endpoint: process.env.AWS_ENDPOINT_URL, useQueueUrlAsEndpoint: false })
+  : null;
+let queueUrl;
+
+async function notify(payload) {
+  if (!sqs) return;
+  try {
+    if (!queueUrl) {
+      const r = await sqs.send(new GetQueueUrlCommand({ QueueName: process.env.SQS_QUEUE_NAME }));
+      queueUrl = r.QueueUrl;
+    }
+    await sqs.send(new SendMessageCommand({
+      QueueUrl: queueUrl,
+      MessageBody: JSON.stringify(payload),
+    }));
+  } catch (e) {
+    console.warn('Notification SQS non envoyée :', e.name, e.message);
+  }
+}
 
 const contactSchema = z.object({
   name: z.string().min(2).max(100),
@@ -40,6 +63,7 @@ app.post('/api/contact', async (req, res, next) => {
       'INSERT INTO contacts (name, email, message) VALUES ($1, $2, $3)',
       [name, email, message]
     );
+    await notify({ name, email, message, receivedAt: new Date().toISOString() });
     res.status(200).json({ success: true, message: 'Message received' });
   } catch (err) {
     next(err);
