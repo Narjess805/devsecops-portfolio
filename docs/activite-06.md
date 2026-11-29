@@ -62,7 +62,10 @@ Le service `floci` est ajouté à `portfolio/docker-compose.yml`. Le socket Dock
 ![docker compose ps](../captures/activite06/capture-compose-floci.png)
 
 ### Q116 – Floci en service container dans GitHub Actions
-À COMPLÉTER
+
+Le job `api-test` démarre Floci comme service container (`floci/floci`, port 4566), crée la file SQS `contact-notifications`, puis exécute les tests Jest avec `AWS_ENDPOINT_URL=http://localhost:4566`. Un test d'intégration vérifie qu'un `POST /api/contact` dépose bien un message dans SQS, sans aucun compte AWS.
+
+![CI avec Floci](../captures/activite06/capture-ci-floci.png)
 
 ### Q117 – Floci, LocalStack et AWS réel
 
