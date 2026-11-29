@@ -57,6 +57,7 @@ resource "aws_sqs_queue" "this" {
 }
 
 resource "aws_dynamodb_table" "this" {
+  #checkov:skip=CKV_AWS_28:PITR active uniquement en prod (cout)
   name         = "${local.prefix}-table"
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = "Id"
