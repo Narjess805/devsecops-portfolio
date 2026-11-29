@@ -135,8 +135,17 @@ Le fichier state (`terraform.tfstate`) est la mémoire de Terraform : il enregis
 
 ![verrou du state](../captures/activite06/capture-terraform-lock.png)
 
-### Q129-130 – Checkov / Trivy IaC dans le pipeline
-À COMPLÉTER
+### Q129 – Checkov dans le pipeline
+
+Le job `iac-scan` de `.github/workflows/ci.yml` analyse le dossier `infra/` avec Checkov. Le premier scan a détecté plusieurs manques dans le module (versioning S3, public access block, chiffrement KMS, policy KMS, chiffrement SQS). Ils ont été corrigés, et les contrôles non pertinents pour un lab local ont été ignorés avec une justification (`#checkov:skip`). Le pipeline passe au vert.
+
+![Checkov OK](../captures/activite06/capture-checkov-ok.png)
+
+### Q130 – Mauvaise configuration volontaire
+
+Une branche de test (jamais fusionnée) ajoute un `aws_s3_bucket_public_access_block` avec tous les blocages désactivés. Checkov détecte la faille (CKV_AWS_53 à 56) et le job `iac-scan` échoue.
+
+![Checkov échec](../captures/activite06/capture-checkov-echec.png)
 
 ### Q131 – OpenTofu
 
