@@ -138,7 +138,21 @@ Le fichier state (`terraform.tfstate`) est la mémoire de Terraform : il enregis
 ### Q129-130 – Checkov / Trivy IaC dans le pipeline
 À COMPLÉTER
 
-### Q131-133 – OpenTofu, Terragrunt, Pulumi
+### Q131 – OpenTofu
+
+La même infrastructure (module `infra/modules/app`) est déployée avec OpenTofu depuis `infra/opentofu`, avec un state séparé dans le backend S3 de Floci (`opentofu/terraform.tfstate`). Les fichiers `.tf` sont identiques : seule la commande change (`tofu` au lieu de `terraform`).
+
+![tofu version](../captures/activite06/capture-tofu-version.png)
+![tofu apply](../captures/activite06/capture-tofu-apply.png)
+
+| Critère | Terraform | OpenTofu |
+|---|---|---|
+| Licence | BSL (source disponible) | MPL 2.0, open source (Linux Foundation) |
+| Gouvernance | HashiCorp | Communauté |
+| Compatibilité | Référence | Fork, mêmes fichiers `.tf` |
+| Commande | `terraform` | `tofu` |
+
+### Q132-133 – Terragrunt, Pulumi
 À COMPLÉTER
 
 ## 25. Terraform + Ansible
