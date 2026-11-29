@@ -105,6 +105,17 @@ jobs:
           cd portfolio/api && npm audit --audit-level=high
           cd ../frontend && npm audit --audit-level=high
 
+  iac-scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Checkov (Terraform)
+        run: |
+          pip install checkov
+          checkov -d infra --framework terraform
+
   build-sign-scan:
     needs: [api-test, frontend-test]
     runs-on: ubuntu-latest
