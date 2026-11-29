@@ -29,6 +29,10 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+      floci:
+        image: floci/floci
+        ports:
+          - 4566:4566
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@1e60f620b9541d16bece96c5465dc8ee9832be0b
@@ -37,6 +41,14 @@ jobs:
           cache: 'npm'
           cache-dependency-path: portfolio/api/package-lock.json
       - run: npm ci
+      - name: Créer la file SQS dans Floci
+        run: |
+          pip install awscli
+          aws --endpoint-url http://localhost:4566 sqs create-queue --queue-name contact-notifications
+        env:
+          AWS_ACCESS_KEY_ID: test
+          AWS_SECRET_ACCESS_KEY: test
+          AWS_DEFAULT_REGION: us-east-1
       - name: Create contacts table
         run: |
           PGPASSWORD=test psql -h localhost -U test -d testdb -c "
@@ -50,6 +62,11 @@ jobs:
       - run: npm test
         env:
           DATABASE_URL: postgresql://test:test@localhost:5432/testdb
+          AWS_ENDPOINT_URL: http://localhost:4566
+          AWS_ACCESS_KEY_ID: test
+          AWS_SECRET_ACCESS_KEY: test
+          AWS_REGION: us-east-1
+          SQS_QUEUE_NAME: contact-notifications
 
   frontend-test:
     runs-on: ubuntu-latest
