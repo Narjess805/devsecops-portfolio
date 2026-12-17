@@ -125,7 +125,11 @@ terraform destroy
 ## 24. Terraform avancé
 
 ### Q124-125 – Modules et environnements dev/staging/prod
-À COMPLÉTER
+
+La configuration est transformée en module réutilisable `infra/modules/app` (bucket S3, file SQS, clé KMS et table DynamoDB chiffrée). Chaque environnement (`infra/envs/dev`, `staging`, `prod`) appelle ce module avec ses propres valeurs et possède son propre state dans le backend S3 de Floci. Seul `prod` active la restauration à un instant donné.
+
+![dev](../captures/activite06/capture-terraform-dev.png)
+![environnements](../captures/activite06/capture-terraform-envs.png)
 
 ### Q126 – Rôle du fichier State
 

@@ -34,3 +34,6 @@ actions-runner/
 *.tfstate.*
 .terraform/
 crash.log
+
+# Terragrunt
+.terragrunt-cache/
