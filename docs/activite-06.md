@@ -168,3 +168,32 @@ La même infrastructure (module `infra/modules/app`) est déployée avec OpenTof
 
 ### Q134-135 – Automatisation complète et reconstruction
 À COMPLÉTER
+
+## Q132-133 – Terragrunt, Pulumi
+
+### Q132 – Terragrunt (factorisation DEV/STAGING/PROD)
+
+Terragrunt factorise les configurations Terraform communes (provider, backend, variables) dans `root.hcl`, et chaque environnement (`dev`, `staging`, `prod`) ne contient qu'un `terragrunt.hcl` qui hérite de la racine.
+
+Structure :
+
+    infra/terragrunt/
+    ├── root.hcl
+    ├── dev/terragrunt.hcl
+    ├── staging/terragrunt.hcl
+    └── prod/terragrunt.hcl
+
+Commandes utilisées :
+
+    terragrunt --version
+    cd infra/terragrunt/dev && terragrunt apply -auto-approve
+    aws --endpoint-url http://localhost:4566 s3 ls | grep tg-
+
+Résultat : 3 buckets créés dans Floci (`tg-dev-bucket`, `tg-staging-bucket`, `tg-prod-bucket`).
+
+![Terragrunt version](captures/activite06/capture-terragrunt-version.png)
+![Terragrunt apply](captures/activite06/capture-terragrunt-apply.png)
+
+### Q133 – Pulumi
+
+À COMPLETER (le code Pulumi + la capture ne sont pas encore dans `captures/activite06/`).
