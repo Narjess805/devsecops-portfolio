@@ -1,0 +1,5 @@
+title = "Gitleaks config"
+
+[allowlist]
+description = "Ancien secret de démonstration déjà révoqué"
+commits = ["f9cb46acd37e0418fb95b4ba910dd4c450a5bf3e"]
