@@ -51,11 +51,14 @@ resource "aws_security_group" "web" {
 }
 
 resource "aws_instance" "server" {
-  #checkov:skip=CKV_AWS_79:Instance conteneur Floci
   #checkov:skip=CKV_AWS_135:Instance conteneur Floci
   #checkov:skip=CKV_AWS_8:Instance conteneur Floci
   #checkov:skip=CKV_AWS_126:Instance conteneur Floci
   #checkov:skip=CKV2_AWS_41:Instance conteneur Floci
+  metadata_options {
+    http_endpoint = "enabled"
+    http_tokens   = "required"
+  }
   ami                    = "ami-ubuntu2204"
   instance_type          = "t3.medium"
   key_name               = aws_key_pair.tp.key_name
