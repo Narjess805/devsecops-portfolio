@@ -1,0 +1,5 @@
+encryptionsalt: v1:hbGVmx+q7VnO/iRqRuBSyw==:v1:P3rPhy/bsfT7dU3S:pDP/GmkEAfco+ecvibDdYh6oDF4XSw==
+config:
+  aws:region: us-east-1
+  aws:endpoints:
+    - s3: http://localhost:4566
