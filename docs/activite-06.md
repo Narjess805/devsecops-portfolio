@@ -179,6 +179,38 @@ aws --endpoint-url http://localhost:4566 s3 ls
 ## 25. Terraform + Ansible
 
 ### Q134 – Automatisation complète
+Terraform crée une instance EC2 dans Floci (`infra/lab/main.tf`), puis Ansible y installe Docker et lance nginx (`infra/lab/playbook.yml`). K3s n'a pas été retenu : Docker suffit pour cet objectif.
+
+```mermaid
+flowchart LR
+    S["deploy.sh"] --> T["Terraform"]
+    T --> F["Floci :4566"]
+    F --> E["Instance EC2 : conteneur Ubuntu"]
+    S -->|"bootstrap-ssh.sh"| E
+    S --> A["Ansible"]
+    A -->|SSH| E
+    E --> D["Docker"]
+    D --> N["nginx :80"]
+```
+
+Sur mon réseau, l'installation d'OpenSSH dépasse le délai de 180 s de Floci. Le script `bootstrap-ssh.sh` attend donc la fin d'`apt-get`, puis démarre `sshd` avant de lancer Ansible.
+
+Résultat : `ok=9 changed=7 unreachable=0 failed=0`, et le conteneur `nginx` répond dans l'instance.
+
+[résultat Ansible](https://github.com/Narjess805/devsecops-portfolio/blob/main/captures/activite06/capture-ansible.png)
+
+### Q135 – Destruction et reconstruction
+| Commande | Rôle |
+|---|---|
+| `./infra/lab/destroy.sh` | Supprime le bucket Pulumi, le serveur, dev/staging/prod et Floci (PostgreSQL est conservé) |
+| `./infra/lab/deploy.sh` | Reconstruit tout |
+| `./infra/lab/rebuild.sh` | Détruit, reconstruit et chronomètre |
+
+Les déploiements Terragrunt et OpenTofu sont des variantes du même module : ils ne sont pas relancés par ces scripts.
+
+**Temps de reconstruction mesuré :** 6 min 27 s (`./infra/lab/rebuild.sh`, chronométré après la destruction).
+
+[reconstruction](https://github.com/Narjess805/devsecops-portfolio/blob/main/captures/activite06/capture-rebuild.png)
 ...
 ### Q135 – Destruction et reconstruction
 ...
