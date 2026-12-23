@@ -197,7 +197,7 @@ Sur mon réseau, l'installation d'OpenSSH dépasse le délai de 180 s de Floci. 
 
 Résultat : `ok=9 changed=7 unreachable=0 failed=0`, et le conteneur `nginx` répond dans l'instance.
 
-[résultat Ansible](https://github.com/Narjess805/devsecops-portfolio/blob/main/captures/activite06/capture-ansible.png)
+![Résultat Ansible](../captures/activite06/capture-ansible.png)
 
 ### Q135 – Destruction et reconstruction
 | Commande | Rôle |
@@ -210,8 +210,4 @@ Les déploiements Terragrunt et OpenTofu sont des variantes du même module : il
 
 **Temps de reconstruction mesuré :** 6 min 27 s (`./infra/lab/rebuild.sh`, chronométré après la destruction).
 
-[reconstruction](https://github.com/Narjess805/devsecops-portfolio/blob/main/captures/activite06/capture-rebuild.png)
-...
-### Q135 – Destruction et reconstruction
-...
-[reconstruction](…capture-rebuild.png)
+![Reconstruction](../captures/activite06/capture-rebuild.png)
