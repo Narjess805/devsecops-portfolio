@@ -1,0 +1,33 @@
+frontend:
+  image: ghcr.io/narjess805/devsecops-portfolio/frontend
+  tag: c4eced301572c54be816b49a8c421ba2c5e2b8b3
+  replicas: 2
+  containerPort: 3000
+
+api:
+  image: ghcr.io/narjess805/devsecops-portfolio/api
+  tag: c4eced301572c54be816b49a8c421ba2c5e2b8b3
+  replicas: 2
+  containerPort: 3001
+  autoscaling:
+    enabled: false
+
+ingress:
+  enabled: true
+  host: portfolio.local
+
+resources:
+  frontend:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  api:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi

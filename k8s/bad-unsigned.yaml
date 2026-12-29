@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-unsigned
+  namespace: devsecops
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: bad-unsigned }
+  template:
+    metadata:
+      labels: { app: bad-unsigned }
+    spec:
+      containers:
+        - name: bad
+          image: nginx:1.25

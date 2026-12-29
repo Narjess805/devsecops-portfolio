@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-app
+  namespace: devsecops
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: bad-app }
+  template:
+    metadata:
+      labels: { app: bad-app }
+    spec:
+      containers:
+        - name: bad
+          image: nginx:latest
+          securityContext:
+            privileged: true
+            runAsNonRoot: false

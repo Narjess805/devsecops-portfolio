@@ -33,8 +33,9 @@ pipeline {
                         echo "Build ${IMAGE_TAG} - $(date)" > LAST_BUILD.txt
                         git config user.email "jenkins@lab.local"
                         git config user.name "Jenkins CI"
-                        git commit -am "CI: build ${IMAGE_TAG}" || echo "nothing to commit"
-                        git push origin main || true
+                        git add LAST_BUILD.txt
+                        git commit -m "CI: build ${IMAGE_TAG}" || echo "nothing to commit"
+                        git push origin main
                     '''
                 }
             }

@@ -1,0 +1,26 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-resources
+spec:
+  validationActions:
+    - Deny
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: devsecops
+  validations:
+    - expression: >-
+        object.spec.template.spec.containers.all(c,
+          has(c.resources) &&
+          c.resources.?requests.orValue({}).?cpu.hasValue() &&
+          c.resources.?requests.orValue({}).?memory.hasValue() &&
+          c.resources.?limits.orValue({}).?cpu.hasValue() &&
+          c.resources.?limits.orValue({}).?memory.hasValue()
+        )
+      message: "requests et limits CPU/mémoire sont obligatoires."

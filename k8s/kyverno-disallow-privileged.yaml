@@ -1,0 +1,22 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-privileged-containers
+spec:
+  validationActions:
+    - Deny
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: devsecops
+  validations:
+    - expression: >-
+        object.spec.template.spec.containers.all(c,
+          c.?securityContext.?privileged.orValue(false) == false
+        )
+      message: "Les conteneurs privilégiés sont interdits."

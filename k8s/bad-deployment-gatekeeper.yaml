@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-gatekeeper-app
+  namespace: devsecops
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: bad-gatekeeper-app }
+  template:
+    metadata:
+      labels: { app: bad-gatekeeper-app }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: bad
+          image: nginx:1.25
+          securityContext:
+            privileged: false
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: { cpu: "100m", memory: "64Mi" }
+            limits: { cpu: "200m", memory: "128Mi" }

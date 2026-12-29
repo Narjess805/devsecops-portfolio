@@ -1,0 +1,30 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-run-as-non-root
+spec:
+  validationActions:
+    - Deny
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: devsecops
+  variables:
+    - name: podSpec
+      expression: object.spec.template.spec
+    - name: containers
+      expression: variables.podSpec.containers
+  validations:
+    - expression: >-
+        variables.podSpec.?securityContext.?runAsNonRoot.orValue(true) == true &&
+        variables.containers.all(c,
+          c.?securityContext.?runAsNonRoot.orValue(
+            variables.podSpec.?securityContext.?runAsNonRoot.orValue(false)
+          ) == true
+        )
+      message: "securityContext.runAsNonRoot doit être true."

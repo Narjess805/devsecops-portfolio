@@ -1,0 +1,15 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: demo-sealed
+  namespace: devsecops
+spec:
+  encryptedData:
+    API_KEY: AgCCVhBBL5RnmmeROUkcsKfmoNJMQNZ6rnE97x7TrNVBVXwlF7fbdLGNEpp7S6DsuPw5w/von9TBNk/95mbkBO8Yxs2POpPTjMLnGEhNKpEvxdcFMoSlyK2Co+m4Cr5oEMizXmf/lJjOeEg1olVe+p2odKFgLjzdG87WAR56MMcQz9yQuGXoWqR2MVJnz/MXHEPUauIV4HPcR4ykhfbLITTprtMoI7UgkI1wG67s9BlPAfZVpL6VY+S6ORS3RMlW+aTF80e1QiTdxzTukYegG283F+VURFzpgzcKrN3IKcWidlNbZkKeREOwrL+pb/yaagPvDuOSfPtnSgFNYEmQ6K0qimFtbeh3ZHuPlS/TY99LPDijDyHpW8DX1+GuOtzfEr6MVKd0Ya38kaSakoq0asD6lMgr3HBCjNq/y11D27XdqoRpAZmvHDAwpsegWG4TIciJWVCZdkgx453fpOlJ90X/KO6JLS8Uhp/Y1c6UEfiXeoIxsIR1+WB/9Nj2VIBH85bZm1Zk+Vq8awzxdRRLAHsh5LVyVr5rNZfooFTSaFn+1IPdJd+J8xlkAhGCeHEMpFGqd7snwdUzknjZ5FL2Nv6eIL59zzUk/KS+lBg2lEY6QN6JI9QNmUPX/h0wR1NWi5XFIZam5aNXEiNu1ck9KWP4Qlp28l6/IUoapQn32mfAgEP2rWSl7fYztYpGHG0iU+/ZKlAtA/sBo3LJFA==
+  template:
+    metadata:
+      creationTimestamp: null
+      name: demo-sealed
+      namespace: devsecops
